@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 See [`docs/dev/versioning.md`](docs/dev/versioning.md) for how entries
 here are generated from commit messages.
 
+## [2.0.0] - 2026-12-08
+
+### Added
+- **deploy:** make the LXC VLAN tag configurable via VLAN_TAG (#149) (7c21a3c)
+- **frontend:** serve Open Sans locally instead of Google Fonts (#138) (d1004cf)
+- browse and download from host-type backups (#155) (363094d)
+- **deploy:** bake certbot + DNS-01 into the LXC build (#52) (fef4d83)
+- **deploy:** guided, curl-pipeable LXC installer (#91) (5f23e59)
+- **deploy:** pve-flr-portal config - manage an installed portal from the PVE host (#91) (ab7f1c0)
+- **deploy:** pve-flr-portal update - version check, snapshot, --all, host-side refresh (#91) (34d07fa)
+- **deploy:** pve-flr-portal install, and install-host-tools.sh --install for a one-command start (#91) (6559a81)
+- **deploy:** pve-flr-portal roles, and a roles step in the installer (#91) (d3da38e)
+
+### Changed
+- **download-bundle:** stream the archive with bounded memory off the event loop (#7) (1303bcf)
+- **deploy:** split deploy/ into host/ and container/, keeping both layouts working (#91) (#171) (b504c57)
+
+### Fixed
+- **restore-jobs:** evict expired jobs from the in-memory RestoreJobManager (#17) (87bf2cd)
+- **deploy:** keep the app dir root-owned, only certs/ writable by the service (#137) (eb11c38)
+
 ## [1.9.0] - 2026-10-12
 
 ### Added
