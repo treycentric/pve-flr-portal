@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 See [`docs/dev/versioning.md`](docs/dev/versioning.md) for how entries
 here are generated from commit messages.
 
+## [2.0.1] - 2026-12-08
+
+### Fixed
+- **deploy:** install only the OS packages the container needs, without build tools (#172) (#180) (0529cf9)
+
 ## [2.0.0] - 2026-12-08
 
 ### Added
