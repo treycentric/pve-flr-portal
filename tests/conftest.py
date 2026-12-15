@@ -30,6 +30,33 @@ os.environ.setdefault("RESTORE_DATA_NICS", "[]")
 # on monkeypatch `main.settings` directly (dataclasses.replace(), since
 # Settings is frozen) rather than relying on this default.
 os.environ.setdefault("RESTRICT_JOBS_TO_OWN", "false")
+# DNT's port and data-plane TLS ladder - the Settings fields test_config.py
+# and test_restore_runner.py assert on. backend.config load_dotenv()s the
+# repo .env at import time and dotenv never overrides variables already in
+# os.environ, so a pin here wins over anything a developer's real .env
+# sets; without these pins a local .env leaks a dozen-plus failures into
+# an otherwise hermetic run. Tests that need other values opt in by
+# monkeypatching os.environ themselves.
+os.environ.setdefault("PORT", "8008")
+os.environ.setdefault("RESTORE_DATA_NIC_PORT", "0")
+os.environ.setdefault("RESTORE_DATA_NIC_TLS_PREFERRED", "verify")
+os.environ.setdefault("RESTORE_DATA_NIC_TLS_MINIMUM", "insecure")
+os.environ.setdefault("RESTORE_DATA_NIC_TLS_ON_UNMET", "fallback")
+os.environ.setdefault("RESTORE_DATA_NIC_TLS_MIN_VERSION", "1.2")
+os.environ.setdefault("RESTORE_DATA_NIC_TLS_INSTALL_CA", "never")
+os.environ.setdefault("RESTORE_DATA_NIC_TLS_CERT_FILE", "certs/data-plane.crt")
+os.environ.setdefault("RESTORE_DATA_NIC_TLS_KEY_FILE", "certs/data-plane.key")
+os.environ.setdefault("RESTORE_DATA_NIC_TLS_CA_FILE", "")
+# Neuter .env loading for the whole run. The pins above defend a plain
+# import, but tests that monkeypatch.delenv the TLS vars and then
+# importlib.reload(config) re-execute backend/config.py, whose
+# load_dotenv() re-injects anything a developer's real .env still has -
+# a pin cannot see that, so the loader itself stops under pytest. The
+# only module that loads .env is backend/config.py, and a clean checkout
+# has no .env, so CI behavior is unchanged.
+import dotenv
+
+dotenv.load_dotenv = lambda *args, **kwargs: False
 
 import time
 from pathlib import Path
